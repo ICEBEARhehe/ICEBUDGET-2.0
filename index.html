@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a101b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ICEBUDGET">
+  <title>ICEBUDGET</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">ICE<span>BUDGET</span></div><small>PERSONAL FINANCE SYSTEM</small></div>
+  <div class="status">● ACTIVE</div>
+</header>
+
+<nav class="navigation">
+  <button class="nav-btn active" data-page="home">Tổng quan</button>
+  <button class="nav-btn" data-page="goals">Mục tiêu</button>
+  <button class="nav-btn" data-page="ledger">Sổ chi tiêu</button>
+  <button class="nav-btn" data-page="business">Kinh doanh</button>
+  <button class="nav-btn" data-page="stats">Thống kê</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+  <div class="balance-card">
+    <div class="muted">SỐ DƯ HIỆN TẠI</div><h1 id="balance">0đ</h1>
+    <div class="balance-details">
+      <div><small>Tổng thu</small><strong class="green" id="totalIncome">0đ</strong></div>
+      <div><small>Tổng chi</small><strong class="red" id="totalExpense">0đ</strong></div>
+      <div><small>Đã tiết kiệm</small><strong class="blue" id="totalSaved">0đ</strong></div>
+    </div>
+  </div>
+  <div class="section-heading"><h2>Tình hình tài chính</h2><span class="muted">Tổng quan</span></div>
+  <div class="grid-2">
+    <div class="stat-card"><span>Thu nhập</span><h3 class="green" id="homeIncome">0đ</h3></div>
+    <div class="stat-card"><span>Chi tiêu</span><h3 class="red" id="homeExpense">0đ</h3></div>
+    <div class="stat-card"><span>Cần thiết</span><h3 id="homeNecessary">0đ</h3></div>
+    <div class="stat-card"><span>Không cần thiết</span><h3 class="orange" id="homeUnnecessary">0đ</h3></div>
+  </div>
+  <div class="panel">
+    <div class="section-heading"><h2>Mục tiêu gần đây</h2><button class="text-btn" data-goto="goals">Xem tất cả →</button></div>
+    <div id="homeGoals"></div>
+  </div>
+  <div class="panel"><h2>Giao dịch gần đây</h2><div id="homeTransactions"></div></div>
+</section>
+
+<section id="goals" class="page">
+  <div class="section-heading"><div><h2>Mục tiêu mua sắm</h2><p class="muted">Lập kế hoạch cho những món đồ muốn mua.</p></div></div>
+  <div class="panel"><h3>+ Thêm mục tiêu</h3>
+    <form id="goalForm">
+      <label>Tên món đồ</label><input id="goalName" placeholder="Ví dụ: Laptop gaming" required>
+      <label>Giá tiền (VNĐ)</label><input id="goalPrice" type="number" min="1" placeholder="12000000" required>
+      <label>Mức độ ưu tiên</label>
+      <select id="goalPriority"><option value="1">1 - Rất cao</option><option value="2">2 - Cao</option><option value="3" selected>3 - Bình thường</option><option value="4">4 - Thấp</option><option value="5">5 - Rất thấp</option></select>
+      <button class="primary-btn" type="submit">+ Thêm mục tiêu</button>
+    </form>
+  </div>
+  <div class="section-heading"><h2>Danh sách mục tiêu</h2><span class="muted" id="goalCount">0 mục</span></div>
+  <div id="goalList"></div>
+</section>
+
+<section id="ledger" class="page">
+  <div class="section-heading"><div><h2>Sổ chi tiêu</h2><p class="muted">Theo dõi tiền vào và tiền ra cá nhân.</p></div></div>
+  <div class="ledger-balance"><small>SỐ DƯ KHẢ DỤNG</small><h1 id="ledgerBalance">0đ</h1></div>
+  <div class="grid-2">
+    <div class="stat-card"><span>Tổng thu</span><h3 class="green" id="ledgerIncome">0đ</h3></div>
+    <div class="stat-card"><span>Tổng chi</span><h3 class="red" id="ledgerExpense">0đ</h3></div>
+  </div>
+  <div class="panel"><h3>+ Ghi nhận giao dịch</h3>
+    <form id="transactionForm">
+      <label>Loại giao dịch</label><select id="transactionType"><option value="income">Thu nhập (+)</option><option value="expense">Chi tiêu (-)</option></select>
+      <label>Tên giao dịch</label><input id="transactionName" placeholder="Ví dụ: Tiền được cho" required>
+      <label>Số tiền (VNĐ)</label><input id="transactionAmount" type="number" min="1" placeholder="50000" required>
+      <div id="expenseCategoryBox" class="hidden"><label>Phân loại khoản chi</label><select id="expenseCategory"><option value="necessary">Cần thiết</option><option value="unnecessary">Không cần thiết</option></select></div>
+      <label>Ngày giao dịch</label><input id="transactionDate" type="date" required>
+      <button class="primary-btn" type="submit">Lưu giao dịch</button>
+    </form>
+  </div>
+  <div class="panel"><div class="section-heading"><h3>Lịch sử giao dịch</h3><span class="muted" id="transactionCount">0 giao dịch</span></div><div id="transactionList"></div></div>
+</section>
+
+<section id="business" class="page">
+  <div class="section-heading"><div><h2>Sổ kinh doanh</h2><p class="muted">Theo dõi bán hàng, vốn, chi phí và công nợ riêng.</p></div></div>
+  <div class="grid-2">
+    <div class="stat-card"><span>Doanh thu</span><h3 class="green" id="bizRevenue">0đ</h3></div>
+    <div class="stat-card"><span>Tiền đã thu</span><h3 class="blue" id="bizCollected">0đ</h3></div>
+    <div class="stat-card"><span>Lợi nhuận tạm tính</span><h3 id="bizProfit">0đ</h3></div>
+    <div class="stat-card"><span>Khách còn nợ</span><h3 class="orange" id="bizDebt">0đ</h3></div>
+  </div>
+  <div class="panel">
+    <h3>+ Ghi nhận bán hàng</h3>
+    <form id="saleForm">
+      <label>Tên khách hàng</label><input id="saleCustomer" placeholder="Tên khách (có thể để trống)">
+      <label>Mặt hàng</label><input id="saleProduct" placeholder="Tên sản phẩm" required>
+      <div class="grid-2 compact-grid">
+        <div><label>Số lượng</label><input id="saleQty" type="number" min="1" value="1" required></div>
+        <div><label>Giá bán / sản phẩm</label><input id="salePrice" type="number" min="0" placeholder="50000" required></div>
+      </div>
+      <label>Giá vốn / sản phẩm</label><input id="saleCost" type="number" min="0" placeholder="30000" required>
+      <label>Khách đã trả</label><input id="salePaid" type="number" min="0" placeholder="50000" required>
+      <label>Ngày bán</label><input id="saleDate" type="date" required>
+      <button class="primary-btn" type="submit">Lưu đơn bán</button>
+    </form>
+    <p class="hint">Lãi gộp của đơn = (giá bán − giá vốn) × số lượng. Tiền khách chưa trả sẽ tự ghi vào công nợ.</p>
+  </div>
+  <div class="panel">
+    <h3>+ Ghi chi phí / nhập hàng</h3>
+    <form id="bizExpenseForm">
+      <label>Nội dung</label><input id="bizExpenseName" placeholder="Ví dụ: Nhập hàng, bao bì, vận chuyển" required>
+      <label>Loại chi phí</label><select id="bizExpenseType"><option value="stock">Nhập hàng / hàng tồn kho</option><option value="operating">Chi phí vận hành</option></select>
+      <label>Số tiền (VNĐ)</label><input id="bizExpenseAmount" type="number" min="1" required>
+      <label>Ngày chi</label><input id="bizExpenseDate" type="date" required>
+      <button class="secondary-btn" type="submit">Lưu khoản chi</button>
+    </form>
+    <p class="hint">Chi phí vận hành được trừ vào lợi nhuận. Tiền nhập hàng được theo dõi riêng để tránh trừ vốn hai lần khi tính lãi đơn bán.</p>
+  </div>
+  <div class="panel">
+    <div class="section-heading"><h3>Sổ công nợ khách hàng</h3><span class="muted" id="debtCount">0 khoản</span></div>
+    <div id="debtList"></div>
+  </div>
+  <div class="panel">
+    <div class="section-heading"><h3>Lịch sử bán hàng</h3><span class="muted" id="saleCount">0 đơn</span></div>
+    <div id="saleList"></div>
+  </div>
+  <div class="panel">
+    <div class="section-heading"><h3>Sổ chi kinh doanh</h3><span class="muted" id="bizExpenseCount">0 khoản</span></div>
+    <div id="bizExpenseList"></div>
+  </div>
+  <div class="panel">
+    <h3>Chốt sổ theo ngày</h3>
+    <label>Chọn ngày cần chốt</label><input type="date" id="closeDate">
+    <button class="secondary-btn" id="closeDayBtn" type="button">Xem báo cáo ngày</button>
+    <div id="dailyClose" class="close-report"><div class="empty">Chọn ngày để xem báo cáo.</div></div>
+  </div>
+</section>
+
+<section id="stats" class="page">
+  <div class="section-heading"><div><h2>Báo cáo tài chính</h2><p class="muted">Phân tích thói quen chi tiêu cá nhân.</p></div></div>
+  <div class="panel"><h3>Khoảng thời gian</h3>
+    <div class="date-filters"><div><label>Từ ngày</label><input type="date" id="filterFrom"></div><div><label>Đến ngày</label><input type="date" id="filterTo"></div></div>
+    <button class="secondary-btn" id="applyFilter">Áp dụng</button><button class="text-btn" id="resetFilter">Xóa bộ lọc</button>
+  </div>
+  <div class="grid-2">
+    <div class="stat-card"><span>Thu trong kỳ</span><h3 class="green" id="statsIncome">0đ</h3></div>
+    <div class="stat-card"><span>Chi trong kỳ</span><h3 class="red" id="statsExpense">0đ</h3></div>
+    <div class="stat-card"><span>Chi cần thiết</span><h3 id="statsNecessary">0đ</h3></div>
+    <div class="stat-card"><span>Chi không cần</span><h3 class="orange" id="statsUnnecessary">0đ</h3></div>
+  </div>
+  <div class="panel"><h3>Biểu đồ cột thu và chi</h3><p class="muted">So sánh số tiền thu vào và chi ra theo ngày.</p><div class="chart-legend"><span><i class="dot income-dot"></i> Thu</span><span><i class="dot expense-dot"></i> Chi</span></div><canvas id="dailyChart"></canvas></div>
+  <div class="panel"><h3>Chi tiêu tích lũy</h3><p class="muted">Tổng chi tăng dần theo thời gian.</p><canvas id="cumulativeChart"></canvas></div>
+  <div class="panel"><h3>Phân loại chi tiêu</h3>
+    <div class="category-row"><span>● Cần thiết</span><strong id="necessaryPercent">0%</strong></div><div class="progress-track"><div class="progress-fill green-bg" id="necessaryBar"></div></div>
+    <div class="category-row"><span>● Không cần thiết</span><strong id="unnecessaryPercent">0%</strong></div><div class="progress-track"><div class="progress-fill orange-bg" id="unnecessaryBar"></div></div>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <h2>Cài đặt</h2>
+  <div class="panel"><h3>Số dư ban đầu</h3><p class="muted">Số tiền hiện có trước khi bắt đầu sử dụng.</p>
+    <form id="balanceForm"><input id="openingBalance" type="number" min="0" placeholder="Số dư ban đầu"><button class="primary-btn">Cập nhật số dư ban đầu</button></form>
+  </div>
+  <div class="panel"><h3>Sao lưu dữ liệu</h3><button class="secondary-btn" id="exportBtn">Xuất dữ liệu JSON</button><label class="file-label">Nhập dữ liệu JSON<input type="file" id="importFile" accept=".json,application/json"></label></div>
+  <div class="panel"><h3>Thông tin ứng dụng</h3><p class="muted">ICEBUDGET 2.0 · Personal Finance System</p><p class="muted">Dữ liệu lưu trực tiếp trên thiết bị.</p></div>
+</section>
+</main>
+
+<footer>
+  <button data-page="home" class="bottom-btn active">⌂<small>Home</small></button>
+  <button data-page="goals" class="bottom-btn">◇<small>Mục tiêu</small></button>
+  <button data-page="ledger" class="bottom-btn">▤<small>Sổ chi</small></button>
+  <button data-page="business" class="bottom-btn">▣<small>Kinh doanh</small></button>
+  <button data-page="stats" class="bottom-btn">▥<small>Thống kê</small></button>
+  <button data-page="settings" class="bottom-btn">⚙<small>Cài đặt</small></button>
+</footer>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+}
+</script>
+</body>
+</html>
